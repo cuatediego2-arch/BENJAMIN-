@@ -1,353 +1,985 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>La Boda de Xiaomi & Benja - Nuestra Promesa Eterna</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestra Promesa Eterna — Xiaomi &amp; Benja</title>
+  <!-- Google Fonts for luxury wedding/contract typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==================== RESET & BASE STYLES ==================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-    <style>
-        .font-cursive {
-            font-family: 'Great Vibes', cursive;
-        }
-        .font-serif-title {
-            font-family: 'Playfair Display', serif;
-        }
-        .font-sans-body {
-            font-family: 'Montserrat', sans-serif;
-        }
+    body {
+      background: linear-gradient(135deg, #ece8e1 0%, #dfd9ce 100%);
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+      color: #3b3124;
+      overflow-x: hidden;
+    }
 
-        /* EFECTO TEXTO ORO METÁLICO BRILLANTE 3D */
-        .gold-text-metallic {
-            background: linear-gradient(
-                135deg, 
-                #a67c1e 0%, 
-                #e8d07a 20%, 
-                #b8860b 40%, 
-                #fef6c7 60%, 
-                #b38728 80%, 
-                #8a6212 100%
-            );
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0px 2px 2px rgba(90, 65, 10, 0.35));
-        }
+    /* Main Card Container matching portrait invitation dimensions */
+    .card-container {
+      width: 100%;
+      max-width: 440px;
+      border-radius: 22px;
+      box-shadow: 0 22px 50px rgba(45, 34, 15, 0.18), 0 4px 12px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+      background: #fdf9f2;
+      position: relative;
+      transition: transform 0.4s ease;
+    }
 
-        /* Texto Dorado Secundario */
-        .gold-text-subtle {
-            color: #b8860b;
-        }
+    /* ==================== PAGE 1: PORTADA ==================== */
+    #page1 {
+      padding: 46px 24px 36px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(168, 85, 247, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 88%, rgba(192, 132, 252, 0.14), transparent 45%),
+        linear-gradient(180deg, #fffdf9 0%, #f8efe0 100%);
+      position: relative;
+      min-height: 640px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
 
-        /* Borde Oro Metálico */
-        .gold-border {
-            border-image: linear-gradient(135deg, #b8860b, #fef6c7, #b8860b) 1;
-        }
+    /* Decorative floral/couple SVG accents on Page 1 */
+    .floral-corner-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 150px;
+      height: 150px;
+      pointer-events: none;
+      opacity: 0.92;
+    }
 
-        /* Botón Dorado */
-        .gold-btn {
-            background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 30%, #b38728 70%, #aa771c 100%);
-            color: #2e1d03;
-            box-shadow: 0 4px 15px rgba(184, 134, 11, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.8);
-            transition: all 0.3s ease;
-        }
-        .gold-btn:hover {
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 6px 20px rgba(184, 134, 11, 0.5), inset 0 1px 3px rgba(255, 255, 255, 0.9);
-        }
+    .top-right-heart-svg {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 85px;
+      height: 65px;
+      pointer-events: none;
+    }
 
-        /* Fondo acuarela suave */
-        .bg-watercolor {
-            background-color: #fdfbf7;
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(220, 190, 240, 0.15) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.12) 0%, transparent 40%),
-                radial-gradient(circle at 50% 50%, rgba(255, 250, 240, 0.8) 0%, transparent 100%);
-        }
+    .bottom-couple-svg {
+      position: absolute;
+      bottom: 8px;
+      right: 14px;
+      width: 96px;
+      height: 135px;
+      pointer-events: none;
+      opacity: 0.95;
+    }
 
-        /* Animación de flotación suave */
-        @keyframes subtleFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-5px); }
-        }
-        .animate-subtle {
-            animation: subtleFloat 4s ease-in-out infinite;
-        }
-    </style>
+    .cover-content {
+      position: relative;
+      z-index: 2;
+      margin-top: 28px;
+    }
+
+    .subtitle-top {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 3.5px;
+      color: #6b5e4c;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .couple-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(46px, 12vw, 56px);
+      line-height: 1.12;
+      background: linear-gradient(135deg, #8e681c 0%, #dfc06c 48%, #855e14 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 2px 4px rgba(133, 94, 20, 0.15));
+    }
+
+    .quote-cover {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 14.5px;
+      color: #4a4033;
+      line-height: 1.55;
+      max-width: 315px;
+      margin: 0 auto 20px;
+    }
+
+    .heart-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      color: #c97a2b;
+      font-size: 14px;
+    }
+
+    .heart-divider::before,
+    .heart-divider::after {
+      content: "";
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #cfa95c, transparent);
+    }
+
+    /* Countdown Box */
+    .countdown-box {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(6px);
+      border: 1px solid #e6d2a5;
+      border-radius: 16px;
+      padding: 18px 14px;
+      margin-bottom: 26px;
+      box-shadow: 0 8px 24px rgba(173, 136, 62, 0.08);
+    }
+
+    .countdown-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #5c5040;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .time-unit {
+      background: #fffdf9;
+      border: 1px solid #ead9b7;
+      border-radius: 12px;
+      padding: 10px 4px;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    .time-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #2c241b;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .time-txt {
+      font-size: 9px;
+      letter-spacing: 1px;
+      color: #7d6f5d;
+      font-weight: 700;
+      margin-top: 3px;
+      display: block;
+    }
+
+    .target-date {
+      font-size: 11px;
+      color: #6b5e4c;
+      font-weight: 500;
+    }
+
+    /* CTA Gold Pill Button */
+    .btn-wrapper {
+      position: relative;
+      z-index: 3;
+      margin-bottom: 34px;
+    }
+
+    .btn-open {
+      background: linear-gradient(90deg, #b38426 0%, #ebd07a 50%, #b38426 100%);
+      background-size: 200% auto;
+      color: #2b1f09;
+      border: 1px solid rgba(255, 245, 214, 0.6);
+      border-radius: 999px;
+      padding: 15px 34px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(179, 132, 38, 0.38);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-open:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(179, 132, 38, 0.45);
+    }
+
+    .btn-open:active {
+      transform: scale(0.97);
+    }
+
+    /* ==================== PAGE 2: ORNATE GOLD CERTIFICATE ==================== */
+    #page2 {
+      display: none;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      min-height: 650px;
+      position: relative;
+      background: radial-gradient(circle at center, #ffffff 55%, #fcf8f0 100%);
+      overflow: hidden;
+      animation: fadeInPage 0.45s ease forwards;
+    }
+
+    @keyframes fadeInPage {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Self-contained Ornate Golden Filigree SVG Border */
+    .ornate-border-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Upper Contract Text Container inside the golden frame */
+    .contract-text-area {
+      position: absolute;
+      top: 10.5%;
+      left: 12%;
+      right: 12%;
+      height: 45.5%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      padding: 4px 6px;
+      z-index: 2;
+    }
+
+    .contract-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(13px, 3.6vw, 15.5px);
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #9e7119;
+      margin-bottom: 10px;
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+    }
+
+    .contract-body {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(11.5px, 3.1vw, 13px);
+      line-height: 1.55;
+      color: #3a2f21;
+    }
+
+    .contract-body p {
+      margin-bottom: 9px;
+    }
+
+    .contract-highlight {
+      font-style: italic;
+      color: #82570c;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Signature Section positioned directly on the ornate lines */
+    .signatures-zone {
+      position: absolute;
+      top: 60.5%;
+      left: 10%;
+      right: 10%;
+      height: 15%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      z-index: 3;
+    }
+
+    .sig-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .sig-pad {
+      width: 100%;
+      height: 46px;
+      cursor: crosshair;
+      touch-action: none;
+      border-radius: 6px;
+      background: rgba(252, 246, 232, 0.35);
+      transition: background 0.2s ease;
+    }
+
+    .sig-pad:hover, .sig-pad:active {
+      background: rgba(247, 233, 198, 0.55);
+    }
+
+    .sig-line-ornament {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: -4px;
+      pointer-events: none;
+    }
+
+    .sig-line-ornament::before,
+    .sig-line-ornament::after {
+      content: "";
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, #b88928, #e6c567, #b88928);
+    }
+
+    .sig-heart {
+      color: #c2912c;
+      font-size: 13px;
+      padding: 0 5px;
+      line-height: 1;
+    }
+
+    .sig-label {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(19px, 5vw, 23px);
+      color: #9e7119;
+      margin-top: 2px;
+      pointer-events: none;
+    }
+
+    /* Special Date Line positioned below signatures */
+    .date-zone {
+      position: absolute;
+      top: 78.2%;
+      left: 11%;
+      right: 11%;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 6px;
+      z-index: 3;
+    }
+
+    .date-label {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(20px, 5.2vw, 24px);
+      color: #9e7119;
+      white-space: nowrap;
+    }
+
+    .date-inputs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .date-inputs input {
+      width: 34px;
+      border: none;
+      border-bottom: 1.5px solid #c59735;
+      background: transparent;
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #6e4c0e;
+      outline: none;
+      padding: 2px 0;
+    }
+
+    .date-inputs input.year-input {
+      width: 46px;
+    }
+
+    .date-inputs input::placeholder {
+      color: rgba(158, 113, 25, 0.45);
+    }
+
+    .date-slash {
+      color: #b88928;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Bottom Interactive Toolbar */
+    .toolbar {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+      width: max-content;
+    }
+
+    .tool-btn {
+      background: rgba(255, 251, 242, 0.95);
+      border: 1px solid #cfa549;
+      color: #6e4c0e;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(140, 102, 25, 0.14);
+      transition: all 0.2s ease;
+    }
+
+    .tool-btn:hover {
+      background: #fdf2d6;
+      transform: translateY(-1px);
+    }
+
+    .tool-btn.seal-btn {
+      background: linear-gradient(90deg, #b88928, #e3c164, #b88928);
+      color: #2b1f09;
+      font-weight: 700;
+      border: none;
+    }
+
+    /* ==================== CUSTOM CELEBRATION MODAL ==================== */
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(34, 24, 10, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 50;
+      animation: fadeInModal 0.3s ease forwards;
+    }
+
+    @keyframes fadeInModal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      background: linear-gradient(180deg, #fffdf9 0%, #f9f0de 100%);
+      border: 2px solid #d4ab4e;
+      border-radius: 20px;
+      padding: 26px 22px;
+      text-align: center;
+      max-width: 340px;
+      width: 100%;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    .modal-icon {
+      font-size: 38px;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: pulseHeart 1.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    .modal-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 34px;
+      color: #966b16;
+      margin-bottom: 8px;
+    }
+
+    .modal-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #453828;
+      margin-bottom: 18px;
+    }
+
+    .modal-close-btn {
+      background: linear-gradient(90deg, #b88928, #e3c164);
+      color: #2b1f09;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 26px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(184, 137, 40, 0.3);
+    }
+
+    /* Floating confetti particles */
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 45;
+      animation: floatUp 2.2s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-220px) scale(0.4); opacity: 0; }
+    }
+  </style>
 </head>
-<body class="bg-stone-200 min-h-screen flex items-center justify-center p-2 sm:p-4 font-sans-body select-none">
+<body>
 
-    <!-- TARJETA PRINCIPAL TIPO PORTADA INVITACIÓN -->
-    <div class="relative w-full max-w-xl min-h-[820px] bg-watercolor rounded-3xl shadow-2xl border border-amber-200/80 overflow-hidden flex flex-col justify-between my-auto">
-        
-        <!-- ONDAS Y DECORACIÓN DORADA DE ACUARELA EN FONDO -->
-        <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-40" xmlns="http://www.w3.org/2000/svg">
-            <path d="M -50,150 Q 150,50 300,200 T 600,100" fill="none" stroke="#d4af37" stroke-width="1.5" opacity="0.6"/>
-            <path d="M -20,600 Q 200,750 400,650 T 700,780" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.5"/>
-            <path d="M 100,-20 Q 300,100 500,-10" fill="none" stroke="#b8860b" stroke-width="0.8" stroke-dasharray="4,4"/>
-        </svg>
+  <div class="card-container" id="cardRoot">
+    
+    <!-- ==================== PAGE 1: PORTADA ==================== -->
+    <section id="page1">
+      <!-- Top-Left Soft Purple Floral SVG -->
+      <svg class="floral-corner-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 0 L130 0 C95 45 45 95 0 130 Z" fill="#6d8c5e" opacity="0.55"/>
+        <path d="M15 0 L105 35 L35 105 Z" fill="#557548" opacity="0.65"/>
+        <circle cx="42" cy="36" r="22" fill="#8b5cf6"/>
+        <circle cx="42" cy="36" r="13" fill="#7c3aed"/>
+        <circle cx="42" cy="36" r="5" fill="#facc15"/>
+        <circle cx="88" cy="30" r="15" fill="#a855f7"/>
+        <circle cx="88" cy="30" r="9" fill="#9333ea"/>
+        <circle cx="88" cy="30" r="3.5" fill="#fde047"/>
+        <circle cx="38" cy="84" r="16" fill="#9333ea"/>
+        <circle cx="38" cy="84" r="9" fill="#7e22ce"/>
+        <circle cx="38" cy="84" r="4" fill="#facc15"/>
+        <circle cx="72" cy="64" r="7" fill="#d8b4fe" opacity="0.8"/>
+      </svg>
 
-        <!-- ESQUINA SUPERIOR IZQUIERDA: FLORES MORADAS / LILAS Y RAMAS VERDES -->
-        <div class="absolute top-0 left-0 w-56 h-56 sm:w-72 sm:h-72 pointer-events-none z-10">
-            <svg viewBox="0 0 250 250" class="w-full h-full filter drop-shadow-sm">
-                <!-- Ramas y Hojas Verdes -->
-                <path d="M 0,0 C 80,40 120,20 160,0 C 100,70 140,110 80,120 Z" fill="#5a7d36" opacity="0.7"/>
-                <path d="M 0,60 C 50,110 100,120 130,170 C 80,150 30,130 0,90 Z" fill="#426123" opacity="0.6"/>
-                <path d="M 40,0 Q 100,80 180,50" fill="none" stroke="#6b8e23" stroke-width="3" stroke-linecap="round"/>
-                
-                <!-- Flores Moradas y Lilas en Acuarela -->
-                <!-- Flor Grande Principal -->
-                <g transform="translate(45, 45)">
-                    <circle cx="0" cy="0" r="32" fill="#8b5cf6" opacity="0.85"/>
-                    <circle cx="-8" cy="-8" r="26" fill="#a78bfa" opacity="0.9"/>
-                    <circle cx="8" cy="8" r="22" fill="#c084fc" opacity="0.9"/>
-                    <circle cx="0" cy="0" r="10" fill="#4c1d95"/>
-                    <circle cx="0" cy="0" r="4" fill="#fbbf24"/>
-                </g>
-                <!-- Segunda Flor Morada -->
-                <g transform="translate(110, 35)">
-                    <circle cx="0" cy="0" r="24" fill="#7c3aed" opacity="0.8"/>
-                    <circle cx="-5" cy="-5" r="18" fill="#a78bfa" opacity="0.85"/>
-                    <circle cx="0" cy="0" r="6" fill="#fef08a"/>
-                </g>
-                <!-- Tercera Flor Lila (Abajo) -->
-                <g transform="translate(40, 115)">
-                    <circle cx="0" cy="0" r="26" fill="#9333ea" opacity="0.8"/>
-                    <circle cx="4" cy="-4" r="20" fill="#c084fc" opacity="0.85"/>
-                    <circle cx="0" cy="0" r="7" fill="#fde047"/>
-                </g>
-                <!-- Botones y Pequeños Ramos Lilas -->
-                <circle cx="145" cy="75" r="14" fill="#ddd6fe" opacity="0.9"/>
-                <circle cx="165" cy="50" r="10" fill="#e9d5ff" opacity="0.9"/>
-                <circle cx="95" cy="125" r="16" fill="#c084fc" opacity="0.8"/>
-                <circle cx="125" cy="110" r="11" fill="#e9d5ff" opacity="0.9"/>
+      <!-- Top-Right Delicate Gold Heart Swirl SVG -->
+      <svg class="top-right-heart-svg" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 45 C35 45, 55 15, 65 25 C75 35, 52 55, 45 42 C38 29, 65 10, 90 15" stroke="#cfa242" stroke-width="1.4" stroke-dasharray="3 2"/>
+        <path d="M58 27 C58 22, 65 20, 67 25 C69 20, 76 22, 76 27 C76 34, 67 40, 67 40 C67 40, 58 34, 58 27 Z" stroke="#c5932b" stroke-width="1.3" fill="rgba(223,192,108,0.2)"/>
+      </svg>
 
-                <!-- Destellos y Salpicaduras Doradas -->
-                <circle cx="130" cy="140" r="3" fill="#d4af37"/>
-                <circle cx="170" cy="90" r="4" fill="#fef6c7"/>
-                <circle cx="185" cy="30" r="2.5" fill="#d4af37"/>
-                <circle cx="70" cy="160" r="3.5" fill="#d4af37"/>
-                <path d="M 120,20 Q 150,40 170,15" fill="none" stroke="#d4af37" stroke-width="1.5"/>
-            </svg>
-        </div>
+      <div class="cover-content">
+        <div class="subtitle-top">NUESTRA PROMESA ETERNA</div>
+        <h1 class="couple-title">Xiaomi &amp; Benja</h1>
+        <p class="quote-cover">“Un contrato de amor hecho solo para nosotros dos, esperando el gran momento.”</p>
 
-        <!-- ESQUINA SUPERIOR DERECHA: MARCO DORADO Y CORAZÓN -->
-        <div class="absolute top-0 right-0 w-36 h-36 pointer-events-none opacity-80">
-            <svg viewBox="0 0 150 150" class="w-full h-full">
-                <path d="M 150,10 Q 90,20 50,80 Q 110,40 150,10" fill="none" stroke="#d4af37" stroke-width="2"/>
-                <path d="M 150,25 Q 110,40 80,110" fill="none" stroke="#b8860b" stroke-width="1" stroke-dasharray="3,3"/>
-                <!-- Corazón Dorado -->
-                <path d="M 100,45 C 100,40 95,35 90,35 C 84,35 80,40 80,45 C 80,55 100,68 100,68 C 100,68 120,55 120,45 C 120,40 116,35 110,35 C 105,35 100,40 100,45 Z" fill="none" stroke="#d4af37" stroke-width="1.5"/>
-            </svg>
-        </div>
+        <div class="heart-divider">♥</div>
 
-        <!-- SECCIÓN SUPERIOR: TÍTULO -->
-        <div class="pt-16 sm:pt-20 px-6 text-center z-20">
-            <p class="font-sans-body text-xs sm:text-sm tracking-[0.35em] uppercase font-semibold text-amber-900/80 mb-1">
-                Nuestra Promesa Eterna
-            </p>
-            <div class="w-28 h-[1px] bg-gradient-to-r from-transparent via-amber-400 to-transparent mx-auto"></div>
-        </div>
-
-        <!-- SECCIÓN CENTRAL LIBRE EN BLANCO: CONTENIDO Y CONTADOR -->
-        <div class="flex-1 flex flex-col justify-center items-center px-4 sm:px-8 text-center z-20 my-2">
-            
-            <!-- NOMBRES EN CURSIVA DORADA METÁLICA BRILLANTE -->
-            <h1 class="font-cursive text-6xl sm:text-7xl font-bold gold-text-metallic tracking-wide my-2 leading-tight animate-subtle">
-                Xiaomi & Benja
-            </h1>
-
-            <!-- FRASE ROMÁNTICA -->
-            <p class="font-serif-title italic text-stone-600 text-sm sm:text-base max-w-md mx-auto mt-2 mb-6 leading-relaxed">
-                "Un contrato de amor hecho solo para nosotros dos, esperando el gran momento."
-            </p>
-
-            <!-- ADORNO DIVISOR DORADO -->
-            <div class="flex items-center justify-center gap-3 my-2">
-                <div class="h-[1px] w-12 bg-gradient-to-r from-transparent to-amber-400"></div>
-                <svg class="w-4 h-4 text-amber-600 fill-current" viewBox="0 0 24 24">
-                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                </svg>
-                <div class="h-[1px] w-12 bg-gradient-to-l from-transparent to-amber-400"></div>
+        <div class="countdown-box">
+          <div class="countdown-label">TIEMPO PARA ABRIR LA PROPUESTA:</div>
+          <div class="timer-grid">
+            <div class="time-unit">
+              <span class="time-num" id="days">00</span>
+              <span class="time-txt">DÍAS</span>
             </div>
-
-            <!-- CAJA DE CONTADOR REGRESIVO AL 31 DE DICIEMBRE DE 2026 -->
-            <div class="w-full max-w-sm mt-3 p-4 rounded-2xl bg-white/70 backdrop-blur-md border border-amber-300/70 shadow-lg shadow-amber-900/5">
-                <p class="font-sans-body text-[11px] uppercase tracking-widest text-amber-900 font-semibold mb-3">
-                    Tiempo para abrir la propuesta:
-                </p>
-                
-                <div class="grid grid-cols-4 gap-2 text-center">
-                    <!-- Días -->
-                    <div class="flex flex-col p-2 bg-gradient-to-b from-white to-amber-50/50 rounded-xl border border-amber-200/80 shadow-sm">
-                        <span id="days" class="font-serif-title text-2xl sm:text-3xl font-bold text-amber-950">00</span>
-                        <span class="text-[9px] uppercase tracking-wider text-amber-800 font-semibold mt-1">Días</span>
-                    </div>
-                    <!-- Horas -->
-                    <div class="flex flex-col p-2 bg-gradient-to-b from-white to-amber-50/50 rounded-xl border border-amber-200/80 shadow-sm">
-                        <span id="hours" class="font-serif-title text-2xl sm:text-3xl font-bold text-amber-950">00</span>
-                        <span class="text-[9px] uppercase tracking-wider text-amber-800 font-semibold mt-1">Horas</span>
-                    </div>
-                    <!-- Minutos -->
-                    <div class="flex flex-col p-2 bg-gradient-to-b from-white to-amber-50/50 rounded-xl border border-amber-200/80 shadow-sm">
-                        <span id="minutes" class="font-serif-title text-2xl sm:text-3xl font-bold text-amber-950">00</span>
-                        <span class="text-[9px] uppercase tracking-wider text-amber-800 font-semibold mt-1">Min</span>
-                    </div>
-                    <!-- Segundos -->
-                    <div class="flex flex-col p-2 bg-gradient-to-b from-white to-amber-50/50 rounded-xl border border-amber-200/80 shadow-sm">
-                        <span id="seconds" class="font-serif-title text-2xl sm:text-3xl font-bold text-amber-900 animate-pulse">00</span>
-                        <span class="text-[9px] uppercase tracking-wider text-amber-800 font-semibold mt-1">Seg</span>
-                    </div>
-                </div>
-
-                <p id="targetDateText" class="text-[10px] text-stone-500 mt-3 font-medium">
-                    Fecha especial: 31 de Diciembre de 2026 • 23:59:59 PM
-                </p>
+            <div class="time-unit">
+              <span class="time-num" id="hours">00</span>
+              <span class="time-txt">HORAS</span>
             </div>
+            <div class="time-unit">
+              <span class="time-num" id="minutes">00</span>
+              <span class="time-txt">MIN</span>
+            </div>
+            <div class="time-unit">
+              <span class="time-num" id="seconds">00</span>
+              <span class="time-txt">SEG</span>
+            </div>
+          </div>
+          <div class="target-date">Fecha especial: 31 de Diciembre de 2026 · 23:59:59 PM</div>
+        </div>
+      </div>
 
-            <!-- BOTÓN INTERACTIVO ABRIR INVITACIÓN -->
-            <button onclick="openContractModal()" class="gold-btn mt-6 px-8 py-3.5 rounded-full font-sans-body text-xs sm:text-sm font-semibold tracking-widest uppercase cursor-pointer flex items-center gap-2">
-                <span>Abrir Invitación</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                </svg>
-            </button>
+      <div class="btn-wrapper">
+        <button class="btn-open" onclick="abrirInvitacion()">
+          <span>ABRIR INVITACIÓN</span>
+          <span>→</span>
+        </button>
+      </div>
 
+      <!-- Bottom-Right Minimalist Couple Silhouette SVG -->
+      <svg class="bottom-couple-svg" viewBox="0 0 110 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Groom -->
+        <circle cx="34" cy="34" r="9" fill="#f3d2c1"/>
+        <path d="M25 32 C25 24, 43 24, 43 32 C41 28, 27 28, 25 32 Z" fill="#3b2f2f"/>
+        <path d="M22 45 L46 45 L44 92 L24 92 Z" fill="#bfa88e"/>
+        <path d="M25 92 L33 92 L33 142 L26 142 Z" fill="#a89076"/>
+        <path d="M35 92 L43 92 L42 142 L35 142 Z" fill="#a89076"/>
+        <polygon points="34,45 31,55 34,62 37,55" fill="#3b2f2f"/>
+        <!-- Bride -->
+        <circle cx="66" cy="36" r="8.5" fill="#f3d2c1"/>
+        <path d="M58 34 C58 24, 75 24, 75 36 C75 43, 72 48, 69 48 C68 41, 61 38, 58 34 Z" fill="#4a3525"/>
+        <path d="M57 46 L74 46 L94 142 L48 142 Z" fill="#ffffff" stroke="#e5dccb" stroke-width="1"/>
+        <!-- Purple Bouquet -->
+        <circle cx="52" cy="74" r="7" fill="#9333ea"/>
+        <circle cx="57" cy="72" r="5" fill="#c084fc"/>
+      </svg>
+    </section>
+
+    <!-- ==================== PAGE 2: ORNATE GOLDEN CERTIFICATE ==================== -->
+    <section id="page2">
+      <!-- Self-contained Ornate Golden Filigree Frame SVG -->
+      <svg class="ornate-border-svg" viewBox="0 0 400 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#9e7018"/>
+            <stop offset="25%" stop-color="#f3d87d"/>
+            <stop offset="50%" stop-color="#b88826"/>
+            <stop offset="75%" stop-color="#f7e08b"/>
+            <stop offset="100%" stop-color="#8c6010"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Double Outer & Inner Rectangular Gold Lines -->
+        <rect x="14" y="14" width="372" height="572" rx="12" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+        <rect x="20" y="20" width="360" height="560" rx="9" fill="none" stroke="url(#goldGrad)" stroke-width="1.2"/>
+
+        <!-- Top Center Fleur-de-lis Ornament -->
+        <g transform="translate(200, 18)">
+          <rect x="-45" y="-8" width="90" height="16" fill="#ffffff"/>
+          <path d="M0 -12 C4 -4, 4 4, 0 12 C-4 4, -4 -4, 0 -12 Z" fill="url(#goldGrad)"/>
+          <path d="M-4 2 C-16 -8, -28 -2, -32 6 C-22 4, -12 4, -4 5 Z" fill="url(#goldGrad)"/>
+          <path d="M4 2 C16 -8, 28 -2, 32 6 C22 4, 12 4, 4 5 Z" fill="url(#goldGrad)"/>
+          <circle cx="-38" cy="0" r="3" fill="url(#goldGrad)"/>
+          <circle cx="38" cy="0" r="3" fill="url(#goldGrad)"/>
+        </g>
+
+        <!-- Bottom Center Fleur-de-lis Ornament -->
+        <g transform="translate(200, 582) scale(1, -1)">
+          <rect x="-45" y="-8" width="90" height="16" fill="#fcf8f0"/>
+          <path d="M0 -12 C4 -4, 4 4, 0 12 C-4 4, -4 -4, 0 -12 Z" fill="url(#goldGrad)"/>
+          <path d="M-4 2 C-16 -8, -28 -2, -32 6 C-22 4, -12 4, -4 5 Z" fill="url(#goldGrad)"/>
+          <path d="M4 2 C16 -8, 28 -2, 32 6 C22 4, 12 4, 4 5 Z" fill="url(#goldGrad)"/>
+          <circle cx="-38" cy="0" r="3" fill="url(#goldGrad)"/>
+          <circle cx="38" cy="0" r="3" fill="url(#goldGrad)"/>
+        </g>
+
+        <!-- Left Center Side Filigree -->
+        <g transform="translate(17, 290)">
+          <rect x="-8" y="-32" width="16" height="64" fill="#ffffff"/>
+          <path d="M-12 0 C-4 -4, 4 -4, 12 0 C4 4, -4 4, -12 0 Z" fill="url(#goldGrad)"/>
+          <path d="M0 -4 C-8 -14, -4 -24, 4 -28 C2 -18, 2 -10, 3 -4 Z" fill="url(#goldGrad)"/>
+          <path d="M0 4 C-8 14, -4 24, 4 28 C2 18, 2 10, 3 4 Z" fill="url(#goldGrad)"/>
+        </g>
+
+        <!-- Right Center Side Filigree -->
+        <g transform="translate(383, 290) scale(-1, 1)">
+          <rect x="-8" y="-32" width="16" height="64" fill="#ffffff"/>
+          <path d="M-12 0 C-4 -4, 4 -4, 12 0 C4 4, -4 4, -12 0 Z" fill="url(#goldGrad)"/>
+          <path d="M0 -4 C-8 -14, -4 -24, 4 -28 C2 -18, 2 -10, 3 -4 Z" fill="url(#goldGrad)"/>
+          <path d="M0 4 C-8 14, -4 24, 4 28 C2 18, 2 10, 3 4 Z" fill="url(#goldGrad)"/>
+        </g>
+
+        <!-- 4 Corner Baroque Scrolls -->
+        <!-- Top-Left Corner -->
+        <g transform="translate(14, 14)">
+          <path d="M0 48 C0 20, 20 0, 48 0 C32 8, 18 18, 12 34 C22 22, 34 16, 46 16 C30 24, 24 34, 22 46 C14 34, 8 36, 0 48 Z" fill="url(#goldGrad)"/>
+          <circle cx="52" cy="14" r="3.5" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+          <circle cx="14" cy="52" r="3.5" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+        </g>
+        <!-- Top-Right Corner -->
+        <g transform="translate(386, 14) scale(-1, 1)">
+          <path d="M0 48 C0 20, 20 0, 48 0 C32 8, 18 18, 12 34 C22 22, 34 16, 46 16 C30 24, 24 34, 22 46 C14 34, 8 36, 0 48 Z" fill="url(#goldGrad)"/>
+          <circle cx="52" cy="14" r="3.5" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+          <circle cx="14" cy="52" r="3.5" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+        </g>
+        <!-- Bottom-Left Corner -->
+        <g transform="translate(14, 586) scale(1, -1)">
+          <path d="M0 48 C0 20, 20 0, 48 0 C32 8, 18 18, 12 34 C22 22, 34 16, 46 16 C30 24, 24 34, 22 46 C14 34, 8 36, 0 48 Z" fill="url(#goldGrad)"/>
+          <circle cx="52" cy="14" r="3.5" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+          <circle cx="14" cy="52" r="3.5" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+        </g>
+        <!-- Bottom-Right Corner -->
+        <g transform="translate(386, 586) scale(-1, -1)">
+          <path d="M0 48 C0 20, 20 0, 48 0 C32 8, 18 18, 12 34 C22 22, 34 16, 46 16 C30 24, 24 34, 22 46 C14 34, 8 36, 0 48 Z" fill="url(#goldGrad)"/>
+          <circle cx="52" cy="14" r="3.5" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+          <circle cx="14" cy="52" r="3.5" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+        </g>
+
+        <!-- Mid-Page Double Golden Divider with Center Heart -->
+        <line x1="36" y1="342" x2="364" y2="342" stroke="url(#goldGrad)" stroke-width="1.8"/>
+        <line x1="36" y1="352" x2="180" y2="352" stroke="url(#goldGrad)" stroke-width="1.5"/>
+        <line x1="220" y1="352" x2="364" y2="352" stroke="url(#goldGrad)" stroke-width="1.5"/>
+        <path d="M200 347 C200 342, 208 340, 210 345 C212 340, 220 342, 220 347 C220 355, 210 362, 210 362 C210 362, 200 355, 200 347 Z" transform="translate(-10, 0)" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+
+        <!-- Bottom Divider under Fecha Especial -->
+        <line x1="85" y1="518" x2="182" y2="518" stroke="url(#goldGrad)" stroke-width="1.5"/>
+        <line x1="218" y1="518" x2="315" y2="518" stroke="url(#goldGrad)" stroke-width="1.5"/>
+        <path d="M192 514 C192 510, 198 508, 200 512 C202 508, 208 510, 208 514 C208 520, 200 526, 200 526 C200 526, 192 520, 192 514 Z" fill="none" stroke="url(#goldGrad)" stroke-width="1.8"/>
+      </svg>
+
+      <!-- Upper Romantic Contract Text -->
+      <div class="contract-text-area">
+        <div class="contract-heading">CONTRATO DE NUESTRO AMOR</div>
+        <div class="contract-body">
+          <p>
+            Hoy dejamos escrito este acuerdo bonito entre <strong>Benja</strong> y <strong>Xiaomi</strong>, porque desde que llegaste a mi vida me tienes bien chipilón, feliz y enamorado de ti.
+          </p>
+          <p>
+            Prometemos cuidarnos, escucharnos, darnos cariño todos los días y nunca soltarnos sin importar la distancia ni el tiempo.
+          </p>
+          <p class="contract-highlight">
+            “Tu niño pequeño te ama con todo mi corazón, hoy y siempre.”
+          </p>
+        </div>
+      </div>
+
+      <!-- Two Interactive Signature Pads -->
+      <div class="signatures-zone">
+        <!-- Groom Signature -->
+        <div class="sig-column">
+          <canvas id="sigNovio" class="sig-pad" title="Firma aquí con tu dedo o mouse"></canvas>
+          <div class="sig-line-ornament">
+            <span class="sig-heart">♡</span>
+          </div>
+          <div class="sig-label">Nombre del Novio</div>
         </div>
 
-        <!-- ESQUINA INFERIOR DERECHA: ILUSTRACIÓN DE NOVIOS Y FLORES MORADAS -->
-        <div class="relative w-full h-48 sm:h-56 z-10 pointer-events-none flex justify-between items-end px-2 pb-0">
-            
-            <!-- Adornos florales izquierda inferior -->
-            <div class="w-32 h-32 opacity-50">
-                <svg viewBox="0 0 120 120" class="w-full h-full">
-                    <circle cx="20" cy="100" r="14" fill="#a78bfa"/>
-                    <circle cx="45" cy="90" r="10" fill="#c084fc"/>
-                    <circle cx="15" cy="75" r="8" fill="#ddd6fe"/>
-                    <path d="M 0,120 Q 50,80 80,120" fill="none" stroke="#d4af37" stroke-width="1.5"/>
-                </svg>
-            </div>
-
-            <!-- ILUSTRACIÓN DE NOVIOS (Él en traje beige, ella en vestido blanco con ramo) -->
-            <div class="w-44 h-52 sm:w-52 sm:h-60 relative flex items-end justify-end mr-1">
-                <svg viewBox="0 0 180 220" class="w-full h-full filter drop-shadow-md">
-                    <!-- Flores Moradas Base bajo los novios -->
-                    <circle cx="60" cy="200" r="18" fill="#8b5cf6" opacity="0.85"/>
-                    <circle cx="90" cy="205" r="15" fill="#a78bfa" opacity="0.9"/>
-                    <circle cx="120" cy="200" r="16" fill="#c084fc" opacity="0.85"/>
-                    <circle cx="145" cy="205" r="12" fill="#7c3aed" opacity="0.8"/>
-                    <circle cx="35" cy="205" r="12" fill="#ddd6fe" opacity="0.9"/>
-
-                    <!-- NOVIO (Traje Beige Elegantísimo) -->
-                    <g id="groom">
-                        <!-- Cuerpo / Traje -->
-                        <path d="M 55,220 L 60,130 L 45,90 L 58,45 Q 68,35 78,45 L 82,90 L 78,130 L 82,220 Z" fill="#d6c5b3"/>
-                        <path d="M 62,90 L 68,130 L 74,90" fill="#b8a590"/>
-                        <!-- Camisa y Solapa -->
-                        <path d="M 62,45 L 68,75 L 74,45" fill="#ffffff"/>
-                        <path d="M 67,50 L 69,75 L 71,50" fill="#4a3b32"/> <!-- Corbata -->
-                        <!-- Cabeza -->
-                        <circle cx="68" cy="30" r="12" fill="#fce7f3"/>
-                        <!-- Cabello -->
-                        <path d="M 58,22 C 62,12 76,12 78,25 C 72,20 62,20 58,22 Z" fill="#4a2e18"/>
-                    </g>
-
-                    <!-- NOVIA (Vestido Blanco con Velo y Ramo) -->
-                    <g id="bride">
-                        <!-- Vestido de Novia Blanco Elegante -->
-                        <path d="M 78,220 Q 90,120 98,85 Q 90,55 95,45 C 100,35 112,40 114,45 Q 118,55 112,85 Q 135,130 155,220 Z" fill="#ffffff" stroke="#f3e8ff" stroke-width="1.5"/>
-                        <!-- Pliegues y sombra del vestido -->
-                        <path d="M 98,110 Q 115,160 148,220" fill="none" stroke="#f3e8ff" stroke-width="2"/>
-                        <path d="M 92,130 Q 102,170 128,220" fill="none" stroke="#f3e8ff" stroke-width="1.5"/>
-                        
-                        <!-- Velo de Novia -->
-                        <path d="M 104,28 Q 125,50 120,110 Q 108,70 106,35 Z" fill="#ffffff" opacity="0.6"/>
-
-                        <!-- Cabeza -->
-                        <circle cx="106" cy="28" r="11" fill="#fce7f3"/>
-                        <!-- Cabello Largo -->
-                        <path d="M 98,20 C 100,8 118,12 116,30 C 120,40 102,48 98,28 Z" fill="#5c3a21"/>
-
-                        <!-- Ramo de Flores en las manos -->
-                        <g transform="translate(88, 88)">
-                            <circle cx="0" cy="0" r="8" fill="#c084fc"/>
-                            <circle cx="-5" cy="-3" r="5" fill="#e9d5ff"/>
-                            <circle cx="4" cy="-4" r="5" fill="#ffffff"/>
-                            <circle cx="2" cy="4" r="5" fill="#a78bfa"/>
-                        </g>
-                    </g>
-
-                    <!-- Detalle de Destellos Dorados Abajo -->
-                    <circle cx="85" cy="190" r="2.5" fill="#d4af37"/>
-                    <circle cx="110" cy="185" r="3" fill="#fef6c7"/>
-                </svg>
-            </div>
+        <!-- Bride Signature -->
+        <div class="sig-column">
+          <canvas id="sigNovia" class="sig-pad" title="Firma aquí con tu dedo o mouse"></canvas>
+          <div class="sig-line-ornament">
+            <span class="sig-heart">♡</span>
+          </div>
+          <div class="sig-label">Nombre de la Novia</div>
         </div>
+      </div>
 
+      <!-- Special Date Inputs -->
+      <div class="date-zone">
+        <span class="date-label">Fecha Especial:</span>
+        <div class="date-inputs">
+          <input type="text" id="dateDay" maxlength="2" placeholder="31" inputmode="numeric" aria-label="Día">
+          <span class="date-slash">/</span>
+          <input type="text" id="dateMonth" maxlength="2" placeholder="12" inputmode="numeric" aria-label="Mes">
+          <span class="date-slash">/</span>
+          <input type="text" id="dateYear" class="year-input" maxlength="4" placeholder="2026" inputmode="numeric" aria-label="Año">
+        </div>
+      </div>
+
+      <!-- Bottom Action Buttons -->
+      <div class="toolbar">
+        <button class="tool-btn" onclick="volverPortada()">← Portada</button>
+        <button class="tool-btn" onclick="limpiarFirmas()">Borrar firmas</button>
+        <button class="tool-btn seal-btn" onclick="sellarContrato()">Sellar ❤️</button>
+      </div>
+    </section>
+
+    <!-- Custom Celebration Modal (Replaces alert()) -->
+    <div class="modal-overlay" id="sealModal" onclick="cerrarModal(event)">
+      <div class="modal-card" onclick="event.stopPropagation()">
+        <div class="modal-icon">💜✨💍</div>
+        <h2 class="modal-title">¡Promesa Sellada!</h2>
+        <p class="modal-text" id="modalMessage">
+          Este contrato de amor entre <strong>Xiaomi &amp; Benja</strong> ha quedado sellado para siempre. Tu niño pequeño te ama con todo mi corazón 🥺💜🧸
+        </p>
+        <button class="modal-close-btn" onclick="cerrarModal()">Guardar recuerdo ✨</button>
+      </div>
     </div>
 
-    <!-- MODAL INFORMATIVO AL HACER CLIC EN ABRIR -->
-    <div id="infoModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden">
-        <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center border-2 border-amber-300 shadow-2xl relative">
-            <div class="w-14 h-14 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4 text-amber-700 shadow-inner">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                </svg>
-            </div>
-            <h3 class="font-serif-title text-2xl font-bold text-stone-800 mb-2">¡Promesa Guardada!</h3>
-            <p class="font-sans-body text-xs text-stone-600 mb-6 leading-relaxed">
-                Esta es la portada de tu invitación. El contador en tiempo real está avanzando hacia el <strong class="text-amber-900">31 de Diciembre de 2026</strong> para develar el contrato de matrimonio.
-            </p>
-            <button onclick="closeContractModal()" class="gold-btn w-full py-3 rounded-xl font-sans-body text-xs uppercase tracking-wider font-semibold">
-                Entendido
-            </button>
-        </div>
-    </div>
+  </div>
 
-    <!-- SCRIPT LÓGICO DE CUENTA REGRESIVA -->
-    <script>
-        // Fecha objetivo: 31 de Diciembre de 2026 a las 23:59:59 PM
-        const targetDate = new Date('December 31, 2026 23:59:59').getTime();
+  <script>
+    /* ==================== 1. LIVE COUNTDOWN TO DEC 31, 2026 23:59:59 ==================== */
+    const targetDate = new Date("December 31, 2026 23:59:59").getTime();
 
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const difference = targetDate - now;
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
 
-            if (difference > 0) {
-                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+      if (diff <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        return;
+      }
 
-                document.getElementById('days').innerText = String(days).padStart(2, '0');
-                document.getElementById('hours').innerText = String(hours).padStart(2, '0');
-                document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
-                document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
-            } else {
-                document.getElementById('days').innerText = "00";
-                document.getElementById('hours').innerText = "00";
-                document.getElementById('minutes').innerText = "00";
-                document.getElementById('seconds').innerText = "00";
-                document.getElementById('targetDateText').innerText = "¡El momento ha llegado! El contrato está listo.";
-            }
-        }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
 
-        // Iniciar reloj y refrescar cada segundo
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
+      document.getElementById("days").textContent = String(d).padStart(2, "0");
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+    }
 
-        // Control del Modal
-        function openContractModal() {
-            document.getElementById('infoModal').classList.remove('hidden');
-        }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
 
-        function closeContractModal() {
-            document.getElementById('infoModal').classList.add('hidden');
-        }
-    </script>
+    /* ==================== 2. PAGE NAVIGATION ==================== */
+    function abrirInvitacion() {
+      document.getElementById("page1").style.display = "none";
+      document.getElementById("page2").style.display = "block";
+      // Initialize canvas dimensions once Page 2 is visible
+      requestAnimationFrame(() => {
+        ajustarCanvas("sigNovio");
+        ajustarCanvas("sigNovia");
+      });
+    }
+
+    function volverPortada() {
+      document.getElementById("page2").style.display = "none";
+      document.getElementById("page1").style.display = "flex";
+    }
+
+    /* ==================== 3. TOUCH & MOUSE SIGNATURE PADS ==================== */
+    const signatureStates = {
+      sigNovio: false,
+      sigNovia: false
+    };
+
+    function ajustarCanvas(id) {
+      const canvas = document.getElementById(id);
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      // Preserve existing drawing if resized
+      const tempData = canvas.toDataURL();
+      const dpr = window.devicePixelRatio || 2;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      ctx.strokeStyle = "#7a5210";
+      ctx.lineWidth = 2.1;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      if (signatureStates[id]) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        img.src = tempData;
+      }
+    }
+
+    function activarFirma(id) {
+      const canvas = document.getElementById(id);
+      const ctx = canvas.getContext("2d");
+      let dibujando = false;
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches && e.touches.length > 0 ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches && e.touches.length > 0 ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function iniciar(e) {
+        dibujando = true;
+        signatureStates[id] = true;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      }
+
+      function mover(e) {
+        if (!dibujando) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      }
+
+      function terminar() {
+        dibujando = false;
+      }
+
+      canvas.addEventListener("mousedown", iniciar);
+      canvas.addEventListener("mousemove", mover);
+      window.addEventListener("mouseup", terminar);
+
+      canvas.addEventListener("touchstart", iniciar, { passive: false });
+      canvas.addEventListener("touchmove", mover, { passive: false });
+      canvas.addEventListener("touchend", terminar);
+    }
+
+    function limpiarFirmas() {
+      ["sigNovio", "sigNovia"].forEach(id => {
+        const canvas = document.getElementById(id);
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        signatureStates[id] = false;
+      });
+    }
+
+    window.addEventListener("resize", () => {
+      if (document.getElementById("page2").style.display === "block") {
+        ajustarCanvas("sigNovio");
+        ajustarCanvas("sigNovia");
+      }
+    });
+
+    /* ==================== 4. SEAL CELEBRATION & CONFETTI ==================== */
+    function sellarContrato() {
+      const day = document.getElementById("dateDay").value.trim() || "31";
+      const month = document.getElementById("dateMonth").value.trim() || "12";
+      const year = document.getElementById("dateYear").value.trim() || "2026";
+
+      const msgEl = document.getElementById("modalMessage");
+      msgEl.innerHTML = `Este contrato de amor entre <strong>Xiaomi &amp; Benja</strong> con fecha <strong>${day}/${month}/${year}</strong> ha quedado sellado para siempre.<br><br><em>“Tu niño pequeño te ama con todo mi corazón 🥺💜🧸”</em>`;
+
+      document.getElementById("sealModal").style.display = "flex";
+      lanzarDestellos();
+    }
+
+    function cerrarModal() {
+      document.getElementById("sealModal").style.display = "none";
+    }
+
+    function lanzarDestellos() {
+      const container = document.getElementById("cardRoot");
+      const colors = ["#d4ab4e", "#a855f7", "#f3d87d", "#c084fc", "#e6c567"];
+
+      for (let i = 0; i < 28; i++) {
+        const spark = document.createElement("div");
+        spark.className = "confetti-piece";
+        spark.style.left = (15 + Math.random() * 70) + "%";
+        spark.style.top = (55 + Math.random() * 35) + "%";
+        spark.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        spark.style.width = (6 + Math.random() * 6) + "px";
+        spark.style.height = spark.style.width;
+        spark.style.animationDuration = (1.4 + Math.random() * 1.2) + "s";
+        container.appendChild(spark);
+
+        setTimeout(() => spark.remove(), 2600);
+      }
+    }
+
+    window.onload = function () {
+      activarFirma("sigNovio");
+      activarFirma("sigNovia");
+    };
+  </script>
 </body>
 </html>
